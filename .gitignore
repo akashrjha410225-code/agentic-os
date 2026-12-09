@@ -1,0 +1,33 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Runtime data & workspace
+data/
+workspace/
+
+# Node / Next.js / Tauri
+desktop_client/node_modules/
+desktop_client/.next/
+desktop_client/out/
+desktop_client/tsconfig.tsbuildinfo
+desktop_client/next-env.d.ts
+desktop_client/src-tauri/target/
+
+# Android build outputs
+android_client/.gradle/
+android_client/app/build/
+android_client/local.properties
+
+# Misc
+.~lock*
+*.log

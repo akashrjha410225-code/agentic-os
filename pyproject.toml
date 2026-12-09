@@ -1,0 +1,20 @@
+[project]
+name = "open-agent-os"
+version = "0.1.0"
+description = "100% Open-Source Real-Time Agentic Operating System for Linux & Android"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["F", "E9", "W", "I", "UP"]

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OpenAgentOS</string>
+    <string name="accessibility_service_label">OpenAgentOS UI Automation</string>
+    <string name="accessibility_service_description">Allows OpenAgentOS Brain to inspect screen elements and perform user-approved taps, text entry, and gestures.</string>
+    <string name="notification_listener_label">OpenAgentOS Notification Bridge</string>
+    <string name="tile_listener_label">Agent Listener</string>
+</resources>

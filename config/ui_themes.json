@@ -1,0 +1,87 @@
+{
+  "default_theme": "aurora_glass",
+  "default_layout": "spotlight_orb",
+  "customization_defaults": {
+    "accent_color": "#6366f1",
+    "blur_intensity": 20,
+    "corner_radius": 18,
+    "density": "comfortable",
+    "show_telemetry_widget": true
+  },
+  "themes": {
+    "aurora_glass": {
+      "id": "aurora_glass",
+      "name": "Aurora Glass",
+      "description": "Crisp dark translucent frosted glass, soft neutral gradients, and restrained elegance.",
+      "tokens": {
+        "bg_primary": "rgba(15, 18, 28, 0.72)",
+        "bg_secondary": "rgba(26, 31, 48, 0.60)",
+        "bg_elevated": "rgba(36, 42, 64, 0.78)",
+        "border_hairline": "rgba(255, 255, 255, 0.12)",
+        "text_primary": "#f8fafc",
+        "text_secondary": "#94a3b8",
+        "accent": "#6366f1",
+        "accent_glow": "rgba(99, 102, 241, 0.35)",
+        "orb_gradient": ["#6366f1", "#38bdf8", "#a855f7"],
+        "blur_px": 20,
+        "radius_px": 18,
+        "shadow": "0 24px 64px rgba(0, 0, 0, 0.45)"
+      }
+    },
+    "neon_pulse": {
+      "id": "neon_pulse",
+      "name": "Neon Pulse",
+      "description": "High-contrast obsidian glass with dynamic cyan/magenta edge glows reactive to voice amplitude.",
+      "tokens": {
+        "bg_primary": "rgba(8, 10, 18, 0.84)",
+        "bg_secondary": "rgba(16, 18, 32, 0.76)",
+        "bg_elevated": "rgba(22, 24, 44, 0.88)",
+        "border_hairline": "rgba(34, 211, 238, 0.35)",
+        "text_primary": "#f0fdfa",
+        "text_secondary": "#67e8f9",
+        "accent": "#22d3ee",
+        "accent_glow": "rgba(217, 70, 239, 0.55)",
+        "orb_gradient": ["#22d3ee", "#d946ef", "#8b5cf6"],
+        "blur_px": 24,
+        "radius_px": 16,
+        "shadow": "0 0 40px rgba(34, 211, 238, 0.25), 0 20px 50px rgba(0, 0, 0, 0.65)"
+      }
+    },
+    "pure_minimal": {
+      "id": "pure_minimal",
+      "name": "Pure Minimal",
+      "description": "Ultra-clean matte surfaces, razor-sharp typography, distraction-free focus mode.",
+      "tokens": {
+        "bg_primary": "rgba(22, 22, 24, 0.96)",
+        "bg_secondary": "rgba(32, 32, 36, 0.96)",
+        "bg_elevated": "rgba(42, 42, 46, 0.98)",
+        "border_hairline": "rgba(255, 255, 255, 0.08)",
+        "text_primary": "#fafafa",
+        "text_secondary": "#a1a1aa",
+        "accent": "#e4e4e7",
+        "accent_glow": "rgba(255, 255, 255, 0.14)",
+        "orb_gradient": ["#e4e4e7", "#a1a1aa", "#71717a"],
+        "blur_px": 8,
+        "radius_px": 12,
+        "shadow": "0 12px 32px rgba(0, 0, 0, 0.40)"
+      }
+    }
+  },
+  "layouts": {
+    "spotlight_orb": {
+      "id": "spotlight_orb",
+      "name": "Floating Spotlight + Ambient Orb",
+      "description": "Minimal Super+Space launcher paired with an edge-docked reactive voice pill."
+    },
+    "dock_pill": {
+      "id": "dock_pill",
+      "name": "Dock & Top Pill",
+      "description": "Floating bottom skill/device dock with a minimal top status pill."
+    },
+    "panel_drawer": {
+      "id": "panel_drawer",
+      "name": "Panel & Command Drawer",
+      "description": "Anchored system panel with slide-out command and notification center."
+    }
+  }
+}

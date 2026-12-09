@@ -1,0 +1,74 @@
+{
+  "servers": {
+    "linux_os_mcp": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "mcp_servers.linux_os_mcp.server"
+      ],
+      "transport": "stdio",
+      "enabled": true,
+      "description": "Sandboxed shell execution, filesystem ops, clipboard, system stats, notifications"
+    },
+    "linux_gui_mcp": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "mcp_servers.linux_gui_mcp.server"
+      ],
+      "transport": "stdio",
+      "enabled": true,
+      "description": "AT-SPI2 accessibility tree, Wayland/X11 input automation, Set-of-Mark screenshots"
+    },
+    "browser_mcp": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "mcp_servers.browser_mcp.server"
+      ],
+      "transport": "stdio",
+      "enabled": true,
+      "description": "Playwright DOM-indexed browser automation and markdown extraction"
+    },
+    "android_bridge_mcp": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "mcp_servers.android_bridge_mcp.server"
+      ],
+      "transport": "stdio",
+      "enabled": true,
+      "description": "WebSocket + ADB bridge to Android AccessibilityService and Notifications"
+    },
+    "productivity_dev_mcp": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "mcp_servers.productivity_dev_mcp.server"
+      ],
+      "transport": "stdio",
+      "enabled": true,
+      "description": "Git, Docker, IMAP/SMTP email, CalDAV/ICS calendar, CSV/JSON/SQLite utilities"
+    },
+    "scheduler_events_mcp": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "mcp_servers.scheduler_events_mcp.server"
+      ],
+      "transport": "stdio",
+      "enabled": true,
+      "description": "APScheduler cron jobs, watchdog filesystem triggers, cross-device rules"
+    },
+    "os_shell_mcp": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "mcp_servers.os_shell_mcp.server"
+      ],
+      "transport": "stdio",
+      "enabled": true,
+      "description": "AgenticOS shell bridge: open/close apps, notifications, processes, volume/brightness, notes/tasks/calendar, file search, lock screen"
+    }
+  }
+}

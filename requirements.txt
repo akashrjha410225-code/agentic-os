@@ -1,0 +1,40 @@
+# OpenAgentOS Python Dependencies (100% Open-Source)
+# --- Phase 1: Central Brain, Safety Gate, Orchestrator & Core MCPs ---
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+websockets>=13.0
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+pyyaml>=6.0.1
+python-dotenv>=1.0.1
+httpx>=0.27.0
+openai>=1.50.0
+langgraph>=0.2.30
+langchain-core>=0.3.0
+mcp>=1.1.0
+apscheduler>=3.10.4
+watchdog>=4.0.0
+psutil>=6.0.0
+zeroconf>=0.132.0
+pypdf>=5.0.0
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+
+# --- Phase 2: Real-Time Local Voice Stack ---
+numpy>=1.26.0
+sounddevice>=0.5.0
+soundfile>=0.12.1
+onnxruntime>=1.19.0
+silero-vad>=5.1.0
+openwakeword>=0.4.0
+faster-whisper>=1.0.3
+kokoro-onnx>=0.4.0
+piper-tts>=1.2.0
+
+# --- Phase 3: Browser, GUI Grounding, Productivity & Memory ---
+playwright>=1.48.0
+chromadb>=0.5.15
+mem0ai>=0.1.30
+pillow>=10.4.0
+mss>=9.0.2
+icalendar>=6.0.0

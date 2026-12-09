@@ -1,0 +1,159 @@
+# 3-Tier Security & Sandboxing Policy for OpenAgentOS
+
+tiers:
+  tier_0:
+    name: "Auto-Execute (Read-Only)"
+    audit_log: false
+    require_approval: false
+    tools:
+      - "linux_os_mcp.read_file"
+      - "linux_os_mcp.list_dir"
+      - "linux_os_mcp.search_files"
+      - "linux_os_mcp.extract_pdf_text"
+      - "linux_os_mcp.transform_csv_to_markdown"
+      - "linux_os_mcp.get_system_telemetry"
+      - "linux_os_mcp.get_os_components"
+      - "linux_os_mcp.list_windows"
+      - "linux_os_mcp.get_clipboard"
+      - "linux_gui_mcp.get_accessibility_tree"
+      - "linux_gui_mcp.take_screenshot"
+      - "browser_mcp.get_indexed_elements"
+      - "browser_mcp.extract_page_markdown"
+      - "browser_mcp.screenshot"
+      - "android_bridge_mcp.get_ui_tree"
+      - "android_bridge_mcp.take_screen_som"
+      - "android_bridge_mcp.get_notifications"
+      - "android_bridge_mcp.get_device_status"
+      - "productivity_dev_mcp.git_status"
+      - "productivity_dev_mcp.git_diff"
+      - "productivity_dev_mcp.docker_ps"
+      - "productivity_dev_mcp.list_emails"
+      - "productivity_dev_mcp.list_calendar_events"
+      - "scheduler_events_mcp.list_jobs"
+      - "scheduler_events_mcp.list_watchers"
+      - "scheduler_events_mcp.list_cross_device_rules"
+      - "os_shell_mcp.list_processes"
+      - "os_shell_mcp.get_system_snapshot"
+      - "os_shell_mcp.get_network_status"
+      - "os_shell_mcp.list_tasks"
+      - "os_shell_mcp.search_files"
+
+  tier_1:
+    name: "Auto-Execute + Audit Log (Low-Risk Reversible)"
+    audit_log: true
+    require_approval: false
+    tools:
+      - "linux_os_mcp.write_workspace_file"
+      - "linux_os_mcp.set_clipboard"
+      - "linux_os_mcp.launch_app"
+      - "linux_os_mcp.focus_window"
+      - "linux_os_mcp.send_notification"
+      - "linux_os_mcp.set_volume"
+      - "browser_mcp.navigate"
+      - "browser_mcp.scroll"
+      - "browser_mcp.history_nav"
+      - "browser_mcp.manage_tabs"
+      - "android_bridge_mcp.launch_app"
+      - "productivity_dev_mcp.git_commit"
+      - "productivity_dev_mcp.add_calendar_event"
+      - "productivity_dev_mcp.transform_data"
+      - "scheduler_events_mcp.create_job"
+      - "scheduler_events_mcp.delete_job"
+      - "scheduler_events_mcp.add_watcher"
+      - "scheduler_events_mcp.remove_watcher"
+      - "scheduler_events_mcp.add_cross_device_rule"
+      - "os_shell_mcp.open_app"
+      - "os_shell_mcp.close_app"
+      - "os_shell_mcp.notify"
+      - "os_shell_mcp.toast"
+      - "os_shell_mcp.set_volume"
+      - "os_shell_mcp.set_brightness"
+      - "os_shell_mcp.create_note"
+      - "os_shell_mcp.create_task"
+      - "os_shell_mcp.create_event"
+      - "os_shell_mcp.lock_screen"
+
+  tier_2:
+    name: "Mandatory Human Approval (High-Risk / External / Destructive)"
+    audit_log: true
+    require_approval: true
+    approval_timeout_seconds: 120
+    tools:
+      - "linux_os_mcp.run_shell"
+      - "linux_os_mcp.delete_file"
+      - "linux_os_mcp.write_outside_workspace"
+      - "linux_gui_mcp.click"
+      - "linux_gui_mcp.double_click"
+      - "linux_gui_mcp.type_text"
+      - "linux_gui_mcp.hotkey"
+      - "linux_gui_mcp.scroll"
+      - "browser_mcp.click_element"
+      - "browser_mcp.fill_element"
+      - "android_bridge_mcp.tap_element"
+      - "android_bridge_mcp.input_text"
+      - "android_bridge_mcp.swipe"
+      - "android_bridge_mcp.press_key"
+      - "android_bridge_mcp.reply_notification"
+      - "android_bridge_mcp.send_intent"
+      - "productivity_dev_mcp.send_email"
+      - "productivity_dev_mcp.git_push"
+      - "productivity_dev_mcp.docker_control"
+      - "os_shell_mcp.signal_process"
+      # OS-services layer (REST /api/os/*): approval-gated actions that never execute directly
+      - "os.power_action"
+      - "os.package_install"
+      - "os.package_remove"
+      - "os.mail_send"
+
+shell_guard:
+  # Any shell command matching these patterns ALWAYS forces Tier 2 approval
+  dangerous_patterns:
+    - "\\brm\\b"
+    - "\\bsudo\\b"
+    - "\\bdd\\b"
+    - "\\bmkfs\\b"
+    - "\\bkill\\b"
+    - "\\bpkill\\b"
+    - "\\bchmod\\b"
+    - "\\bchown\\b"
+    - "\\bshutdown\\b"
+    - "\\breboot\\b"
+    - "\\bapt\\b.*\\b(install|remove|purge)\\b"
+    - "\\bpip\\b.*\\binstall\\b"
+    - "\\bnpm\\b.*\\binstall\\b"
+    - "\\bcurl\\b.*\\|\\s*(sh|bash)"
+    - ">(\\s*)/etc/"
+    - ">(\\s*)/usr/"
+
+  # Read-only safe commands that may run at Tier 0/1 if no dangerous patterns match
+  safe_readonly_prefixes:
+    - "ls"
+    - "pwd"
+    - "cat "
+    - "head "
+    - "tail "
+    - "rg "
+    - "grep "
+    - "find "
+    - "df "
+    - "free "
+    - "uname"
+    - "ps "
+    - "git status"
+    - "git log"
+    - "git diff"
+
+protected_paths:
+  - "/etc"
+  - "/usr"
+  - "/bin"
+  - "/sbin"
+  - "/boot"
+  - "/sys"
+  - "/proc"
+  - "~/.ssh"
+  - "~/.gnupg"
+
+prompt_injection_guard:
+  untrusted_tag: "untrusted_data"
+  forbid_tier2_from_untrusted_context: true

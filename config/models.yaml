@@ -1,0 +1,72 @@
+# Hardware-Tuned Model Configuration for OpenAgentOS
+# Auto-detected host: Ubuntu 22.04 | Intel Core i5-1334U (10C/12T) | 15 GiB RAM | CPU/iGPU (no discrete VRAM)
+
+hardware_profile:
+  name: cpu_16gb_laptop
+  total_ram_gb: 15
+  has_nvidia_gpu: false
+  vram_gb: 0
+  display_server: wayland
+
+provider:
+  type: ollama
+  base_url: "${OLLAMA_BASE_URL:-http://127.0.0.1:11434/v1}"
+  api_key: "${OLLAMA_API_KEY:-ollama}"
+  timeout_seconds: 120
+
+slots:
+  fast:
+    model: "${FAST_MODEL_OVERRIDE:-qwen2.5:1.5b}"
+    temperature: 0.2
+    max_tokens: 512
+    num_ctx: 4096
+    description: "Sub-second voice replies, intent classification, single-step tool routing"
+    fallback_models:
+      - "llama3.2:1b"
+      - "qwen2.5:0.5b"
+
+  reasoning:
+    model: "${REASONING_MODEL_OVERRIDE:-qwen2.5:3b}"
+    temperature: 0.15
+    max_tokens: 2048
+    num_ctx: 8192
+    description: "Deep Loop LangGraph planning, coding, multi-step reflection"
+    fallback_models:
+      - "qwen2.5-coder:3b"
+      - "qwen2.5-coder:7b"
+
+  vision:
+    model: "${VISION_MODEL_OVERRIDE:-moondream:latest}"
+    temperature: 0.1
+    max_tokens: 1024
+    num_ctx: 4096
+    description: "Screen Q&A and Set-of-Mark (SoM) GUI grounding fallback"
+    fallback_models:
+      - "qwen2.5vl:3b"
+      - "llama3.2-vision:11b"
+
+  embedding:
+    model: "nomic-embed-text"
+    dimensions: 768
+    description: "Local vector embeddings for ChromaDB & Mem0"
+
+voice:
+  wake_word:
+    engine: openwakeword
+    model: "${WAKE_WORD_MODEL:-hey_jarvis}"
+    threshold: 0.55
+  vad:
+    engine: silero_vad
+    threshold: 0.5
+    min_silence_ms: 280
+    speech_pad_ms: 120
+  stt:
+    engine: faster_whisper
+    model_size: "${WHISPER_MODEL:-tiny.en}"
+    device: "${WHISPER_DEVICE:-cpu}"
+    compute_type: "${WHISPER_COMPUTE_TYPE:-int8}"
+  tts:
+    primary: "${TTS_ENGINE:-kokoro}"
+    kokoro_voice: "af_heart"
+    fallback: "${TTS_FALLBACK:-piper}"
+    piper_model: "en_US-lessac-medium"
